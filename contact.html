@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Asmita Electricals</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="https://placehold.co/32x32/0A2342/FFFFFF?text=AE">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional Mobile-Specific Styles */
+        .contact-section {
+            padding: 2rem 0;
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1C5497, #0A2342);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-card-title {
+            color: #0A2342;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .contact-detail-icon {
+            color: #FF4500;
+            font-size: 1.1rem;
+            margin-top: 0.2rem;
+        }
+
+        .contact-detail-text {
+            flex: 1;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .contact-detail-text strong {
+            color: #0A2342;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Contact Form Styles */
+        .contact-form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0A2342;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #1C5497;
+            box-shadow: 0 0 0 3px rgba(28, 84, 151, 0.1);
+            background: white;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input {
+            margin-top: 0.3rem;
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .checkbox-label a {
+            color: #1C5497;
+            text-decoration: none;
+        }
+
+        .checkbox-label a:hover {
+            text-decoration: underline;
+        }
+
+        .form-note {
+            font-size: 0.85rem;
+            color: #666;
+            text-align: center;
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Quick Contact */
+        .quick-contact {
+            background: linear-gradient(135deg, #0A2342, #1C5497);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .quick-contact-title {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.5rem;
+            background: white;
+            color: #0A2342;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-button:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        .contact-button.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .contact-button.whatsapp:hover {
+            background: transparent;
+            border-color: #25D366;
+            color: #25D366;
+        }
+
+        .contact-button.call {
+            background: #FF4500;
+            color: white;
+        }
+
+        .contact-button.call:hover {
+            background: transparent;
+            border-color: #FF4500;
+            color: #FF4500;
+        }
+
+        /* Map Section */
+        .map-section {
+            margin: 3rem 0;
+        }
+
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .map-iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin: 3rem 0;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: #0A2342;
+            font-weight: 500;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            margin-top: 1rem;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .contact-cards {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .contact-button {
+                min-width: 200px;
+            }
+
+            .map-iframe,
+            .map-placeholder {
+                height: 400px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .contact-section {
+                padding: 4rem 0;
+            }
+
+            .contact-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .contact-form-container {
+                margin-top: 0;
+            }
+
+            .contact-layout {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: start;
+            }
+
+            .quick-contact {
+                grid-column: 1 / -1;
+            }
+
+            .map-iframe,
+            .map-placeholder {
+                height: 500px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-card,
+        .contact-form-container,
+        .quick-contact,
+        .faq-item {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .contact-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .contact-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .contact-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .contact-form-container {
+            animation-delay: 0.4s;
+        }
+
+        .quick-contact {
+            animation-delay: 0.5s;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img">
+                    <img src="./@img/product/logo.png" alt="Asmita Electricals Logo">
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">Asmita Electricals</span>
+                    <span class="logo-tagline">Precision Electrical Components</span>
+                </div>
+            </a>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header"
+        style="background: linear-gradient(135deg, rgba(28, 84, 151, 0.9), rgba(8, 35, 69, 0)), url('./@img/#');">
+        <div class="container">
+            <h1 class="page-title">Contact Asmita Electricals</h1>
+            <p class="page-subtitle">Get in touch for precision electrical components and customized solutions</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <!-- Contact Cards -->
+            <div class="contact-cards">
+                <!-- Office Address -->
+                <div class="contact-card">
+                    <div class="contact-card-header">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="contact-card-title">Office Address</h3>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="contact-detail-text">
+                                <strong>Registered Office:</strong>
+                                M/s Asmita Electricals<br>
+                                Gat No. 85, Behind National Weight Bridge,<br>
+                                Jyotibanagar, Talawade,<br>
+                                Pune 411062, Maharashtra, India
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div class="contact-detail-text">
+                                <strong>Manufacturing Facility:</strong>
+                                8000 Sq. Ft. Plant<br>
+                                Pune, Maharashtra
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Numbers -->
+                <div class="contact-card">
+                    <div class="contact-card-header">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="contact-card-title">Phone Numbers</h3>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="contact-detail-text">
+                                <strong>Primary Contact:</strong>
+                                +91 9422584613
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="contact-detail-text">
+                                <strong>Secondary Contact:</strong>
+                                +91 9764713543
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="fas fa-phone-office"></i>
+                            </div>
+                            <div class="contact-detail-text">
+                                <strong>Office Contact:</strong>
+                                +91 9422541316
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email & Hours -->
+                <div class="contact-card">
+                    <div class="contact-card-header">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="contact-card-title">Email & Hours</h3>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                            <div class="contact-detail-text">
+                                <strong>Business Email:</strong>
+                                asmitaelectricals2005@gmail.com
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-detail-text">
+                                <strong>Working Hours:</strong>
+                                Monday - Saturday: 9:00 AM - 6:00 PM<br>
+                                Sunday: Closed
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-layout">
+                <div class="contact-form-container">
+                    <h2 style="color: #0A2342; margin-bottom: 1.5rem;">Send Your Inquiry</h2>
+                    <p style="color: #666; margin-bottom: 2rem;">Fill out the form below and our team will contact you
+                        within 24 hours</p>
+
+                    <form id="contactForm">
+                        <div id="formMessages"></div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" id="name" class="form-input" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="company" class="form-label">Company Name</label>
+                                <input type="text" id="company" class="form-input" placeholder="Your company name">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" id="email" class="form-input" placeholder="your.email@company.com"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" id="phone" class="form-input" placeholder="+91 9876543210" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product" class="form-label">Product Interest</label>
+                            <select id="product" class="form-select">
+                                <option value="">Select product category</option>
+                                <option value="lt-ct-pt">LT CT & PT</option>
+                                <option value="outdoor-oil-cooled">Outdoor Oil Cooled</option>
+                                <option value="control-transformers">Control Transformers</option>
+                                <option value="reactors">Reactors</option>
+                                <option value="custom">Custom Solution</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <input type="text" id="subject" class="form-input"
+                                placeholder="Brief description of your inquiry" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Your Message *</label>
+                            <textarea id="message" class="form-textarea"
+                                placeholder="Please provide details about your requirements, specifications, and any other relevant information..."
+                                required></textarea>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="newsletter">
+                            <label for="newsletter" class="checkbox-label">
+                                Subscribe to our newsletter for updates on new products and technologies
+                            </label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms" class="checkbox-label">
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> *
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+
+                        <p class="form-note">* Required fields. We respect your privacy and will not share your
+                            information.</p>
+                    </form>
+                </div>
+
+                <!-- Quick Contact -->
+                <div class="quick-contact">
+                    <h3 class="quick-contact-title">Quick Contact Options</h3>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <p style="margin-bottom: 0.5rem; opacity: 0.9;">For immediate assistance:</p>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #FF4500; margin-bottom: 1rem;">
+                            +91 9422584613
+                        </div>
+                    </div>
+
+                    <div class="contact-buttons">
+                        <a href="tel:+919422584613" class="contact-button call">
+                            <i class="fas fa-phone"></i> Call Now
+                        </a>
+                        <a href="https://wa.me/919422584613" class="contact-button whatsapp">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="mailto:asmitaelectricals2005@gmail.com" class="contact-button">
+                            <i class="fas fa-envelope"></i> Send Email
+                        </a>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                        <h4 style="margin-bottom: 0.8rem; font-size: 1.1rem;">Emergency Technical Support</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">
+                            Available 24/7 for urgent technical queries
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">Our Location</h2>
+            <div class="map-container">
+                <!-- Google Maps Embed -->
+                <div class="map-placeholder">
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-map-marker-alt"
+                            style="font-size: 3rem; color: #1C5497; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #0A2342; margin-bottom: 0.5rem;">Asmita Electricals</h3>
+                        <p style="color: #666; margin-bottom: 1.5rem;">
+                            Gat No. 85, Behind National Weight Bridge<br>
+                            Jyotibanagar, Talawade, Pune 411062
+                        </p>
+                        <a href="https://maps.google.com/?q=Asmita+Electricals+Pune" class="btn btn-outline"
+                            style="border-color: #1C5497; color: #1C5497;">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">Frequently Asked Questions</h2>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is your typical delivery time?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Standard products: 2-3 weeks. Customized solutions: 4-6 weeks depending on complexity. We
+                            also offer express delivery for urgent requirements.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you provide customization services?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we specialize in customized electrical components. We can modify standard products or
+                            design completely new solutions based on your specific technical requirements and
+                            application needs.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What quality standards do you follow?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>All our products are manufactured as per IS/IEC standards. We conduct rigorous testing
+                            including hi-pot testing, insulation resistance tests, ratio verification, and thermal
+                            performance tests.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you provide technical support?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we provide comprehensive technical support including installation guidance,
+                            troubleshooting assistance, technical documentation, and maintenance recommendations for all
+                            our products.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is your warranty policy?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a standard warranty of 12 months from the date of delivery against manufacturing
+                            defects. Warranty terms for customized products are discussed and agreed upon before order
+                            confirmation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" style="background: linear-gradient(135deg, #0A2342, #1C5497);">
+        <div class="container">
+            <div class="cta-content" style="text-align: center;">
+                <h2 style="color: white; margin-bottom: 1rem;">Ready to Discuss Your Requirements?</h2>
+                <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">Contact our technical
+                    team for expert consultation</p>
+                <a href="tel:+919422584613" class="btn btn-primary" style="background: #FF4500; border: none;">
+                    <i class="fas fa-phone"></i> Call Now: +91 9422584613
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <div class="logo-icon">⚡</div>
+                        <span class="logo-text">Asmita Electricals</span>
+                    </a>
+                    <p class="footer-about">Manufacturer of precision CTs, PTs, transformers, and reactors since 2005.
+                        Committed to quality, reliability, and customer satisfaction.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html#current-transformers">LT CT & PT</a></li>
+                        <li><a href="products.html#outdoor-oil-cooled">Outdoor Oil Cooled</a></li>
+                        <li><a href="products.html#control-transformers">Control Transformers</a></li>
+                        <li><a href="products.html#reactors">Reactors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> Gat No. 85, Behind National
+                            Weight Bridge, Jyotibanagar, Talawade, Pune 411062</p>
+                        <p><i class="fas fa-phone"></i> <strong>Phone:</strong> 9422584613, 9764713543, 9422541316</p>
+                        <p><i class="fas fa-envelope"></i> <strong>Email:</strong> asmitaelectricals2005@gmail.com</p>
+                        <p><i class="fas fa-clock"></i> <strong>Hours:</strong> Mon-Sat 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Asmita Electricals. All rights reserved. | <a href="#">Privacy Policy</a> | <a
+                        href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+
+            // Close menu when clicking a link
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // FAQ Toggle
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                });
+            });
+
+            // Form Submission
+            const contactForm = document.getElementById('contactForm');
+            const formMessages = document.getElementById('formMessages');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Get form data
+                    const formData = {
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        company: document.getElementById('company').value,
+                        product: document.getElementById('product').value,
+                        subject: document.getElementById('subject').value,
+                        message: document.getElementById('message').value,
+                        newsletter: document.getElementById('newsletter').checked,
+                        terms: document.getElementById('terms').checked
+                    };
+
+                    // Validation
+                    if (!formData.name || !formData.email || !formData.phone || !formData.subject || !formData.message || !formData.terms) {
+                        showMessage('Please fill in all required fields and accept the terms.', 'error');
+                        return;
+                    }
+
+                    // Email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(formData.email)) {
+                        showMessage('Please enter a valid email address.', 'error');
+                        return;
+                    }
+
+                    // Show loading state
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                    submitBtn.disabled = true;
+
+                    // Simulate API call
+                    setTimeout(() => {
+                        // Show success message
+                        showMessage('Thank you for your inquiry! Our team will contact you within 24 hours.', 'success');
+
+                        // Reset form
+                        contactForm.reset();
+
+                        // Reset button
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                });
+            }
+
+            function showMessage(text, type) {
+                formMessages.innerHTML = `
+                    <div class="message ${type}">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                        ${text}
+                    </div>
+                `;
+
+                // Remove message after 5 seconds
+                setTimeout(() => {
+                    formMessages.innerHTML = '';
+                }, 5000);
+            }
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function () {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                    navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                } else {
+                    navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                    navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

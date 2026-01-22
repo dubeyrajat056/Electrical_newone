@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Asmita Electricals</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="https://placehold.co/32x32/0A2342/FFFFFF?text=AE">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Enhanced Gallery Styles */
+        .product-gallery-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+
+        .product-gallery-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .product-gallery-container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            height: 90vh;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-gallery-main {
+            width: 100%;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            position: relative;
+        }
+
+        .product-gallery-main img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .product-gallery-thumbnails {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20vh;
+            background: rgba(20, 20, 20, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            overflow-x: auto;
+        }
+
+        .product-thumbnail {
+            width: 120px;
+            height: 90px;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            flex-shrink: 0;
+        }
+
+        .product-thumbnail.active,
+        .product-thumbnail:hover {
+            opacity: 1;
+            border-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .product-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-gallery-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .product-gallery-prev,
+        .product-gallery-next {
+            background: rgba(255, 69, 0, 0.8);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .product-gallery-prev:hover,
+        .product-gallery-next:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .product-gallery-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 69, 0, 0.8);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.8rem;
+            z-index: 3;
+            transition: all 0.3s ease;
+        }
+
+        .product-gallery-close:hover {
+            background: var(--secondary-color);
+            transform: rotate(90deg);
+        }
+
+        .product-gallery-info {
+            position: absolute;
+            bottom: calc(20vh + 20px);
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .product-gallery-counter {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 1.2rem;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .product-gallery-autoplay {
+            position: absolute;
+            top: 20px;
+            right: 80px;
+            color: white;
+            font-size: 0.9rem;
+            background: rgba(0, 128, 0, 0.7);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .product-gallery-autoplay:hover {
+            background: rgba(0, 128, 0, 0.9);
+        }
+
+        .product-gallery-autoplay.paused {
+            background: rgba(255, 69, 0, 0.7);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Product Grid Enhancements */
+        .product-grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e6ef;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary-color);
+        }
+
+        .product-card-image {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .product-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-card-image img {
+            transform: scale(1.1);
+        }
+
+        .product-gallery-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            z-index: 2;
+        }
+
+        .product-card:hover .product-gallery-btn {
+            opacity: 1;
+        }
+
+        .product-gallery-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .product-card-content {
+            padding: 25px;
+        }
+
+        .product-card-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .product-card-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .product-specs-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .spec-tag {
+            background: rgba(10, 35, 66, 0.08);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .product-card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-details-btn {
+            flex: 1;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .view-details-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .quick-quote-btn {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-quote-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Product Details Modal */
+        .product-details-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .product-details-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .product-details-container {
+            position: relative;
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(50px);
+            transition: transform 0.3s ease;
+        }
+
+        .product-details-modal.active .product-details-container {
+            transform: translateY(0);
+        }
+
+        .product-details-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 69, 0, 0.9);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .product-details-close:hover {
+            background: var(--secondary-color);
+            transform: rotate(90deg);
+        }
+
+        .product-details-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .product-details-gallery {
+            position: relative;
+        }
+
+        .product-details-main-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .product-details-main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-details-main-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .view-gallery-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 69, 0, 0.9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .view-gallery-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .product-details-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .details-thumbnail {
+            height: 80px;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .details-thumbnail.active,
+        .details-thumbnail:hover {
+            opacity: 1;
+            border-color: var(--secondary-color);
+        }
+
+        .details-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .product-details-info>p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+
+        .product-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .product-spec-item {
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .product-spec-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .product-spec-item p {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .product-applications {
+            margin: 25px 0;
+        }
+
+        .product-applications h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .product-applications ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .product-applications li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-applications li:last-child {
+            border-bottom: none;
+        }
+
+        .product-applications li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .product-details-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .product-details-actions .btn {
+            padding: 14px 30px;
+            font-size: 1rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .product-details-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 30px;
+            }
+
+            .product-details-main-image {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-grid-view {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .product-details-content {
+                padding: 20px;
+            }
+
+            .product-details-main-image {
+                height: 300px;
+            }
+
+            .product-details-thumbnails {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-gallery-container {
+                width: 95%;
+                height: 85vh;
+            }
+
+            .product-gallery-main {
+                height: 60vh;
+            }
+
+            .product-gallery-thumbnails {
+                height: 25vh;
+            }
+
+            .product-thumbnail {
+                width: 100px;
+                height: 75px;
+            }
+
+            .product-details-container {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img">
+                    <img src="./@img/product/logo.png" alt="Asmita Electricals Logo">
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">Asmita Electricals</span>
+                    <span class="logo-tagline">Precision Electrical Components</span>
+                </div>
+            </a>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="products.html" class="nav-link active">Products</a></li>
+                <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header"
+        style="background: linear-gradient(135deg, rgba(28, 84, 151, 0.9), rgba(8, 35, 69, 0)), url('./@img/#');">
+        <div class="container">
+            <h1 class="page-title">Our Products</h1>
+            <p class="page-subtitle">Precision-engineered electrical components for diverse industrial applications with
+                quality assurance as per IS/IEC standards</p>
+        </div>
+    </section>
+
+    <!-- Products Grid View -->
+    <section class="products-page" style="padding: 60px 0;">
+        <div class="container">
+            <!-- Category Navigation -->
+            <div class="category-nav">
+                <button class="cat-btn active" data-category="all-products">
+                    <span class="cat-icon">📦</span>
+                    <span class="cat-text">All Products</span>
+                </button>
+                <button class="cat-btn" data-category="current-transformers">
+                    <span class="cat-icon">🔌</span>
+                    <span class="cat-text">LT CT & PT</span>
+                </button>
+                <button class="cat-btn" data-category="outdoor-oil-cooled">
+                    <span class="cat-icon">🛢️</span>
+                    <span class="cat-text">Outdoor Oil Cooled</span>
+                </button>
+                <button class="cat-btn" data-category="control-transformers">
+                    <span class="cat-icon">⚙️</span>
+                    <span class="cat-text">Control Transformers</span>
+                </button>
+                <button class="cat-btn" data-category="reactors">
+                    <span class="cat-icon">🔋</span>
+                    <span class="cat-text">Reactors</span>
+                </button>
+                <button class="cat-btn" data-category="special-transformers">
+                    <span class="cat-icon">⚡</span>
+                    <span class="cat-text">Special Transformers</span>
+                </button>
+            </div>
+
+            <!-- Mobile Category Selector -->
+            <select class="mobile-category-selector" id="mobileCategory" style="display: none;">
+                <option value="all-products">All Products</option>
+                <option value="current-transformers">LT CT & PT</option>
+                <option value="outdoor-oil-cooled">Outdoor Oil Cooled</option>
+                <option value="control-transformers">Control Transformers</option>
+                <option value="reactors">Reactors</option>
+                <option value="special-transformers">Special Transformers</option>
+            </select>
+
+            <!-- Products Grid -->
+            <div class="product-grid-view" id="productsGrid">
+                <!-- Product 1: LT CT & PT -->
+                <div class="product-card" data-category="current-transformers">
+                    <div class="product-card-image">
+                        <img src="./@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png" alt="LT CT & PT">
+                        <button class="product-gallery-btn" onclick="openProductGallery('lt-ct-pt')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>LT CT & PT Transformers</h3>
+                        <p>Tape insulated/Epoxy Resin Cast construction up to 660V for metering, protection, and control
+                            applications in low-voltage systems.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">Up to 5000A</span>
+                            <span class="spec-tag">Accuracy 0.2S</span>
+                            <span class="spec-tag">IEC 60044-1</span>
+                            <span class="spec-tag">IP65 Rated</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('lt-ct-pt')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Outdoor Oil Cooled -->
+                <div class="product-card" data-category="outdoor-oil-cooled">
+                    <div class="product-card-image">
+                        <img src="./@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png"
+                            alt="Outdoor Oil Cooled CT & PT">
+                        <button class="product-gallery-btn" onclick="openProductGallery('outdoor-oil')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Outdoor Oil Cooled CT & PT</h3>
+                        <p>High-voltage distribution components up to 33KV with oil impregnated paper construction for
+                            reliable outdoor operation and accurate measurement.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">Up to 33KV</span>
+                            <span class="spec-tag">Oil Cooled</span>
+                            <span class="spec-tag">STC 44KA</span>
+                            <span class="spec-tag">Outdoor Rated</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('outdoor-oil')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Control Transformers -->
+                <div class="product-card" data-category="control-transformers">
+                    <div class="product-card-image">
+                        <img src="./@img/product/1000 VA Control Transformer.png" alt="Control Transformers">
+                        <button class="product-gallery-btn" onclick="openProductGallery('control-transformer')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Control Transformers</h3>
+                        <p>Single and three phase transformers providing stable and isolated control voltage for
+                            automation, instrumentation, and control circuits.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">25VA-200KVA</span>
+                            <span class="spec-tag">Class F/H</span>
+                            <span class="spec-tag">Customizable</span>
+                            <span class="spec-tag">Panel Mount</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('control-transformer')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Lightning Transformers -->
+                <div class="product-card" data-category="special-transformers">
+                    <div class="product-card-image">
+                        <img src="./@img/product/three-phase isolation transformer.png" alt="Lightning Transformers">
+                        <button class="product-gallery-btn" onclick="openProductGallery('lightning-transformer')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Lightning Transformers</h3>
+                        <p>Specially designed to withstand lightning surges and transient over-voltages, ensuring
+                            reliable operation and protection of electrical systems.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">Surge Protection</span>
+                            <span class="spec-tag">Enhanced Insulation</span>
+                            <span class="spec-tag">Robust Design</span>
+                            <span class="spec-tag">Custom Ratings</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('lightning-transformer')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5: Auto Transformers -->
+                <div class="product-card" data-category="special-transformers">
+                    <div class="product-card-image">
+                        <img src="./@img/product/electrical transformer.png" alt="Auto Transformers">
+                        <button class="product-gallery-btn" onclick="openProductGallery('auto-transformer')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Auto Transformers for Motor Starters</h3>
+                        <p>Oil cooled auto transformers for motor starting applications (10HP to 600HP) to reduce
+                            starting current and mechanical stress.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">10HP-600HP</span>
+                            <span class="spec-tag">Oil Cooled</span>
+                            <span class="spec-tag">Reduced Starting</span>
+                            <span class="spec-tag">Epoxy Terminals</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('auto-transformer')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6: Line Choke -->
+                <div class="product-card" data-category="special-transformers">
+                    <div class="product-card-image">
+                        <img src="./@img/product/line choke.png" alt="Line Choke">
+                        <button class="product-gallery-btn" onclick="openProductGallery('line-choke')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Line Choke</h3>
+                        <p>Limit inrush current, reduce harmonics, and protect sensitive equipment from voltage spikes
+                            and transients in electrical power systems.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">Up to 2000A</span>
+                            <span class="spec-tag">415V/440V</span>
+                            <span class="spec-tag">Harmonic Reduction</span>
+                            <span class="spec-tag">VFD Applications</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('line-choke')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7: Copper Reactor -->
+                <div class="product-card" data-category="reactors">
+                    <div class="product-card-image">
+                        <img src="./@img/product/three-phase detuned filter reactor.png" alt="Copper Reactor">
+                        <button class="product-gallery-btn" onclick="openProductGallery('copper-reactor')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Copper Wound LT Reactor</h3>
+                        <p>High efficiency, lower losses, and superior thermal performance copper wound reactors for
+                            critical and continuous-duty applications.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">Copper Wound</span>
+                            <span class="spec-tag">440V-1200V</span>
+                            <span class="spec-tag">Low Losses</span>
+                            <span class="spec-tag">High Efficiency</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('copper-reactor')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8: Aluminium Reactor -->
+                <div class="product-card" data-category="reactors">
+                    <div class="product-card-image">
+                        <img src="./@img/product/power reactor or a series reactor.png" alt="Aluminium Reactor">
+                        <button class="product-gallery-btn" onclick="openProductGallery('aluminium-reactor')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Aluminium Wound LT Reactor</h3>
+                        <p>Cost-effective and lightweight aluminium wound reactors providing reliable performance for
+                            general-purpose industrial applications.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">Aluminium Wound</span>
+                            <span class="spec-tag">440V-1200V</span>
+                            <span class="spec-tag">Cost-effective</span>
+                            <span class="spec-tag">Lightweight</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('aluminium-reactor')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9: HT Dry Type Reactor -->
+                <div class="product-card" data-category="reactors">
+                    <div class="product-card-image">
+                        <img src="./@img/product/three-phase dry-type electrical power transformer.png"
+                            alt="HT Dry Type Reactor">
+                        <button class="product-gallery-btn" onclick="openProductGallery('ht-reactor')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>HT Dry Type Air Core Reactor</h3>
+                        <p>Dry type, air core reactors for medium and high-voltage power systems up to 33KV with no core
+                            saturation under fault conditions.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">Up to 33KV</span>
+                            <span class="spec-tag">10MVAr Rating</span>
+                            <span class="spec-tag">Air Core</span>
+                            <span class="spec-tag">No Saturation</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('ht-reactor')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10: CT-PT Combine Unit -->
+                <div class="product-card" data-category="outdoor-oil-cooled">
+                    <div class="product-card-image">
+                        <img src="./@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png"
+                            alt="CT-PT Combine Unit">
+                        <button class="product-gallery-btn" onclick="openProductGallery('ct-pt-combine')">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </div>
+                    <div class="product-card-content">
+                        <h3>CT-PT Combine Unit</h3>
+                        <p>Integrated CT-PT units up to 33KV for 3-phase 3-wire and 3-phase 4-wire systems with oil
+                            impregnated paper construction.</p>
+
+                        <div class="product-specs-preview">
+                            <span class="spec-tag">Up to 33KV</span>
+                            <span class="spec-tag">Combined Unit</span>
+                            <span class="spec-tag">IS 2705/3156</span>
+                            <span class="spec-tag">STC 25KA</span>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <button class="view-details-btn" onclick="openProductDetails('ct-pt-combine')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="quick-quote-btn" onclick="window.location.href='contact.html'">
+                                <i class="fas fa-file-alt"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Gallery Modal -->
+    <div class="product-gallery-modal" id="productGalleryModal">
+        <div class="product-gallery-container">
+            <button class="product-gallery-close" onclick="closeProductGallery()">&times;</button>
+            <div class="product-gallery-counter" id="productGalleryCounter">1 / 4</div>
+            <div class="product-gallery-autoplay" id="productGalleryAutoplay">
+                <i class="fas fa-pause"></i> Auto-play
+            </div>
+
+            <div class="product-gallery-main">
+                <img id="productGalleryMainImage" src="" alt="">
+            </div>
+
+            <div class="product-gallery-info">
+                <h3 id="productGalleryTitle"></h3>
+                <p id="productGalleryDescription"></p>
+            </div>
+
+            <div class="product-gallery-controls">
+                <button class="product-gallery-prev" onclick="prevProductGalleryImage()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="product-gallery-next" onclick="nextProductGalleryImage()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="product-gallery-thumbnails" id="productGalleryThumbnails">
+                <!-- Thumbnails will be added by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="product-details-modal" id="productDetailsModal">
+        <div class="product-details-container">
+            <button class="product-details-close" onclick="closeProductDetails()">&times;</button>
+            <div class="product-details-content" id="productDetailsContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Areas -->
+    <section class="applications">
+        <div class="container">
+            <h2 class="section-title">Application Areas</h2>
+            <div class="applications-grid">
+                <div class="app-card">
+                    <div class="app-icon">🏭</div>
+                    <h3>Industrial Automation</h3>
+                    <p>Control systems, PLCs, motor drives, robotics, and factory automation systems requiring precise
+                        control and measurement</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">⚡</div>
+                    <h3>Power Distribution</h3>
+                    <p>Substations, switchgear, distribution panels, grid systems, and electrical networks for reliable
+                        power distribution</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🌞</div>
+                    <h3>Renewable Energy</h3>
+                    <p>Solar farms, wind turbines, energy storage systems, and renewable energy integration requiring
+                        specialized components</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🏢</div>
+                    <h3>Commercial Buildings</h3>
+                    <p>HVAC systems, elevators, lighting control, building automation, and commercial electrical
+                        installations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Support -->
+    <section class="mission-vision" style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">🔧</div>
+                    <h3>Technical Support & Customization</h3>
+                    <p>Our engineering team provides comprehensive technical support for product selection, installation
+                        guidance, and customized solutions. We work closely with clients to understand specific
+                        requirements and provide optimal solutions.</p>
+                    <ul class="mv-list">
+                        <li><i class="fas fa-check"></i> Technical consultation and product selection guidance</li>
+                        <li><i class="fas fa-check"></i> Custom design and engineering services</li>
+                        <li><i class="fas fa-check"></i> Installation and commissioning support</li>
+                        <li><i class="fas fa-check"></i> Troubleshooting and technical assistance</li>
+                        <li><i class="fas fa-check"></i> After-sales service and maintenance support</li>
+                    </ul>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">📋</div>
+                    <h3>Quality Assurance</h3>
+                    <p>Every component undergoes rigorous testing as per IS/IEC standards to ensure reliability,
+                        performance, and safety. Our quality control processes cover every stage from raw material to
+                        finished product.</p>
+                    <ul class="mv-list">
+                        <li><i class="fas fa-check"></i> Raw material inspection and testing</li>
+                        <li><i class="fas fa-check"></i> In-process quality checks at every stage</li>
+                        <li><i class="fas fa-check"></i> Final testing including hi-pot, insulation, ratio verification
+                        </li>
+                        <li><i class="fas fa-check"></i> Thermal performance and endurance testing</li>
+                        <li><i class="fas fa-check"></i> Documentation and test certificates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="cta" style="background: linear-gradient(135deg, #1C5497 0%, #0A2342 100%);">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Need Customized Electrical Components?</h2>
+                <p>Contact our technical team for expert consultation and customized solutions tailored to your specific
+                    requirements</p>
+                <a href="contact.html" class="btn btn-primary" style="background: #FF4500; border: none;">
+                    <i class="fas fa-envelope"></i> Get Technical Consultation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <div class="logo-icon">⚡</div>
+                        <span class="logo-text">Asmita Electricals</span>
+                    </a>
+                    <p class="footer-about">Manufacturer of precision CTs, PTs, transformers, and reactors since 2005.
+                        Committed to quality, reliability, and customer satisfaction with our 8000 sq. ft. manufacturing
+                        facility in Pune.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="#current-transformers">LT CT & PT</a></li>
+                        <li><a href="#outdoor-oil-cooled">Outdoor Oil Cooled</a></li>
+                        <li><a href="#control-transformers">Control Transformers</a></li>
+                        <li><a href="#reactors">Reactors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> Gat No. 85, Behind National
+                            Weight Bridge, Jyotibanagar, Talawade, Pune 411062</p>
+                        <p><i class="fas fa-phone"></i> <strong>Phone:</strong> 9422584613, 9764713543, 9422541316</p>
+                        <p><i class="fas fa-envelope"></i> <strong>Email:</strong> ajit.bhaip@yahoo.com /
+                            asmitaelectricals2005@gmail.com</p>
+                        <p><i class="fas fa-clock"></i> <strong>Hours:</strong> Mon-Sat 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Asmita Electricals. All rights reserved. | <a href="#">Privacy Policy</a> | <a
+                        href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Product Gallery Data with 4 images for each product
+        const productGalleryData = {
+            'lt-ct-pt': {
+                title: 'LT CT & PT Transformers',
+                description: 'Tape insulated/Epoxy Resin Cast up to 660V for accurate metering, protection, and control applications',
+                images: [
+                    './@img/product/current transformer (CT).png',
+                    './@img/product/electrical current transformer.png',
+                    './@img/product/electrical transformer.png',
+                    './@img/product/current transformers used in electrical power systems.png'
+                ]
+            },
+            'outdoor-oil': {
+                title: 'Outdoor Oil Cooled CT & PT',
+                description: 'High-voltage distribution components up to 33KV with oil impregnated paper construction',
+                images: [
+                    './@img/product/outdoor oil-filled current transformers (CTs).png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png'
+                ]
+            },
+            'control-transformer': {
+                title: 'Control Transformers',
+                description: 'Single and three phase transformers for control circuits and automation systems',
+                images: [
+                    './@img/product/1000 VA Control Transformer.png',
+                    './@img/product/',
+                    './@img/product/',
+                    './@img/product/'
+                ]
+            },
+            'lightning-transformer': {
+                title: 'Lightning Transformers',
+                description: 'Surge protection transformers for sensitive equipment and electrical systems',
+                images: [
+                    './@img/product/low-voltage current transformers (CTs).png',
+                    './@img/product/',
+                    './@img/product/',
+                    './@img/product/'
+                ]
+            },
+            'auto-transformer': {
+                title: 'Auto Transformers for Motor Starters',
+                description: 'Oil cooled auto transformers (10HP to 600HP) for motor starting applications',
+                images: [
+                    './@img/product/Procom current transformers.png',
+                    './@img/product/',
+                    './@img/product/',
+                    './@img/product/'
+                ]
+            },
+            'line-choke': {
+                title: 'Line Choke',
+                description: 'Harmonic mitigation and inrush current limitation devices',
+                images: [
+                    './@img/product/line choke.png',
+                    './@img/product/line choke.png',
+                    './@img/product/line choke.png',
+                    './@img/product/line choke.png'
+                ]
+            },
+            'copper-reactor': {
+                title: 'Copper Wound LT Reactor',
+                description: 'High efficiency copper wound reactors for critical applications',
+                images: [
+                    './@img/product/three-phase detuned filter reactor.png',
+                    './@img/product/three-phase detuned filter reactor.png',
+                    './@img/product/three-phase detuned filter reactor.png',
+                    './@img/product/three-phase detuned filter reactor.png'
+                ]
+            },
+            'aluminium-reactor': {
+                title: 'Aluminium Wound LT Reactor',
+                description: 'Cost-effective aluminium wound reactors for industrial applications',
+                images: [
+                    './@img/product/power reactor or a series reactor.png',
+                    './@img/product/power reactor or a series reactor.png',
+                    './@img/product/power reactor or a series reactor.png',
+                    './@img/product/power reactor or a series reactor.png'
+                ]
+            },
+            'ht-reactor': {
+                title: 'HT Dry Type Air Core Reactor',
+                description: 'High voltage reactors up to 33KV with air core construction',
+                images: [
+                    './@img/product/three-phase dry-type electrical power transformer.png',
+                    './@img/product/three-phase dry-type electrical power transformer.png',
+                    './@img/product/three-phase dry-type electrical power transformer.png',
+                    './@img/product/three-phase dry-type electrical power transformer.png'
+                ]
+            },
+            'ct-pt-combine': {
+                title: 'CT-PT Combine Unit',
+                description: 'Integrated CT-PT units up to 33KV for distribution systems',
+                images: [
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png'
+                ]
+            }
+        };
+
+        // Product Details Data
+        const productDetailsData = {
+            'lt-ct-pt': {
+                title: 'LT Tape Insulated/Epoxy Resin Cast CT & PT',
+                description: 'Low Tension (LT) Current Transformers (CT) and Potential Transformers (PT) with tape-insulated or epoxy resin cast construction are designed for metering, protection, and control in low-voltage systems. These transformers provide high reliability, compact design, and safe operation in industrial, commercial, and utility applications.',
+                mainImage: './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png',
+                galleryImages: [
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png'
+                ],
+                specifications: [
+                    { name: 'Construction', value: 'Tape Bound & Resin Cast' },
+                    { name: 'Type', value: 'Ring & Bar' },
+                    { name: 'Primary Current Rating', value: 'Up to 5000A' },
+                    { name: 'Secondary Current Rating', value: '1A, 5A & Customized' },
+                    { name: 'High Voltage Level', value: '3KV' },
+                    { name: 'Accuracy Class', value: '0.2S, 0.5S, 0.5, 1, 3, 5' },
+                    { name: 'Burden', value: 'Up to 40VA & Customized' },
+                    { name: 'Standards', value: 'IEC 60044-1 & IEC 61869-1, IS 16227' }
+                ],
+                applications: [
+                    'LT switchgear and distribution panels',
+                    'Metering, protection, and control circuits',
+                    'Industrial and commercial power systems',
+                    'Automation and SCADA integration',
+                    'Energy management systems',
+                    'Power quality monitoring'
+                ],
+                features: [
+                    'Accurate and stable metering for CTs and PTs',
+                    'Compact, lightweight, and maintenance-free design',
+                    'High insulation strength and excellent mechanical durability',
+                    'Suitable for indoor or panel-mounted installations',
+                    'Customizable for specific voltage, current, and accuracy requirements'
+                ]
+            },
+            'outdoor-oil': {
+                title: 'Outdoor Oil Cooled CT & PT',
+                description: 'Outdoor Oil Cooled Current Transformers (CT) and Potential Transformers (PT) are designed for high-voltage distribution systems to provide accurate measurement, monitoring, and protection of electrical networks. These components feature oil impregnated paper construction for reliable outdoor operation.',
+                mainImage: './@img/product/outdoor oil-filled current transformers (CTs).png',
+                galleryImages: [
+                    './@img/product/outdoor oil-filled current transformers (CTs).png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png',
+                    './@img/product/outdoor, oil-cooled CT PT Combined Metering Unit.png'
+                ],
+                specifications: [
+                    { name: 'Type', value: 'Live & Dead Tank' },
+                    { name: 'Construction', value: 'Oil impregnated paper, oil filled' },
+                    { name: 'Primary Current (CT)', value: 'Up to 5000A' },
+                    { name: 'Secondary Current (CT)', value: '1A, 5A & Customized' },
+                    { name: 'High Voltage Level', value: '12/28/75 KVp, 24/50/125 KVp, 36/70/170 KVp' },
+                    { name: 'STC Rating', value: 'Up to 44KA for 1 sec & 3sec' },
+                    { name: 'Primary Voltage (PT)', value: 'Up to 33KV' },
+                    { name: 'Secondary Voltage (PT)', value: '63.5V & 110V' }
+                ],
+                applications: [
+                    'High-voltage distribution systems',
+                    'Substation metering and protection',
+                    'Grid monitoring systems',
+                    'Industrial power distribution',
+                    'Utility power networks',
+                    'Renewable energy integration'
+                ],
+                features: [
+                    'Designed and manufactured as per IS/IEC standards',
+                    'Routine and type tests conducted for accuracy, insulation, and thermal performance',
+                    'High-voltage (Hi-Pot) and insulation resistance tests included',
+                    'Reliable outdoor operation with oil cooling',
+                    'Accurate measurement for billing and protection'
+                ]
+            }
+            // Add similar data for other products...
+        };
+
+        // Gallery Variables
+        let currentProductGallery = null;
+        let currentGalleryImageIndex = 0;
+        let galleryAutoplay = true;
+        let galleryAutoplayInterval = null;
+        const GALLERY_AUTOPLAY_SPEED = 4000;
+
+        // Product Gallery Functions
+        function openProductGallery(productId) {
+            if (!productGalleryData[productId]) return;
+
+            currentProductGallery = productId;
+            currentGalleryImageIndex = 0;
+
+            const gallery = document.getElementById('productGalleryModal');
+            const data = productGalleryData[productId];
+
+            // Update gallery content
+            document.getElementById('productGalleryTitle').textContent = data.title;
+            document.getElementById('productGalleryDescription').textContent = data.description;
+            updateProductGalleryImage();
+
+            // Create thumbnails
+            const thumbnailsContainer = document.getElementById('productGalleryThumbnails');
+            thumbnailsContainer.innerHTML = '';
+
+            data.images.forEach((img, index) => {
+                const thumbnail = document.createElement('div');
+                thumbnail.className = `product-thumbnail ${index === 0 ? 'active' : ''}`;
+                thumbnail.onclick = () => goToProductGalleryImage(index);
+
+                const imgElement = document.createElement('img');
+                imgElement.src = img;
+                imgElement.alt = `${data.title} - Image ${index + 1}`;
+                imgElement.loading = 'lazy';
+
+                thumbnail.appendChild(imgElement);
+                thumbnailsContainer.appendChild(thumbnail);
+            });
+
+            // Show gallery
+            gallery.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Start auto-play
+            startGalleryAutoplay();
+        }
+
+        function closeProductGallery() {
+            const gallery = document.getElementById('productGalleryModal');
+            gallery.classList.remove('active');
+            document.body.style.overflow = 'auto';
+
+            // Stop auto-play
+            stopGalleryAutoplay();
+        }
+
+        function updateProductGalleryImage() {
+            if (!currentProductGallery) return;
+
+            const data = productGalleryData[currentProductGallery];
+            const mainImage = document.getElementById('productGalleryMainImage');
+
+            mainImage.src = data.images[currentGalleryImageIndex];
+            mainImage.alt = `${data.title} - Image ${currentGalleryImageIndex + 1}`;
+
+            // Update counter
+            document.getElementById('productGalleryCounter').textContent =
+                `${currentGalleryImageIndex + 1} / ${data.images.length}`;
+
+            // Update active thumbnail
+            const thumbnails = document.querySelectorAll('.product-thumbnail');
+            thumbnails.forEach((thumb, index) => {
+                thumb.classList.toggle('active', index === currentGalleryImageIndex);
+            });
+        }
+
+        function nextProductGalleryImage() {
+            if (!currentProductGallery) return;
+
+            const data = productGalleryData[currentProductGallery];
+            currentGalleryImageIndex = (currentGalleryImageIndex + 1) % data.images.length;
+            updateProductGalleryImage();
+            resetGalleryAutoplay();
+        }
+
+        function prevProductGalleryImage() {
+            if (!currentProductGallery) return;
+
+            const data = productGalleryData[currentProductGallery];
+            currentGalleryImageIndex = (currentGalleryImageIndex - 1 + data.images.length) % data.images.length;
+            updateProductGalleryImage();
+            resetGalleryAutoplay();
+        }
+
+        function goToProductGalleryImage(index) {
+            if (!currentProductGallery) return;
+
+            currentGalleryImageIndex = index;
+            updateProductGalleryImage();
+            resetGalleryAutoplay();
+        }
+
+        // Gallery Auto-play Functions
+        function startGalleryAutoplay() {
+            if (!galleryAutoplay) return;
+
+            stopGalleryAutoplay();
+            galleryAutoplayInterval = setInterval(nextProductGalleryImage, GALLERY_AUTOPLAY_SPEED);
+
+            // Update indicator
+            const indicator = document.getElementById('productGalleryAutoplay');
+            indicator.innerHTML = '<i class="fas fa-pause"></i> Auto-play';
+            indicator.classList.remove('paused');
+        }
+
+        function stopGalleryAutoplay() {
+            if (galleryAutoplayInterval) {
+                clearInterval(galleryAutoplayInterval);
+                galleryAutoplayInterval = null;
+            }
+
+            // Update indicator
+            const indicator = document.getElementById('productGalleryAutoplay');
+            indicator.innerHTML = '<i class="fas fa-play"></i> Auto-play';
+            indicator.classList.add('paused');
+        }
+
+        function resetGalleryAutoplay() {
+            stopGalleryAutoplay();
+            if (galleryAutoplay) {
+                startGalleryAutoplay();
+            }
+        }
+
+        // Toggle Auto-play
+        document.getElementById('productGalleryAutoplay').onclick = function () {
+            galleryAutoplay = !galleryAutoplay;
+            if (galleryAutoplay) {
+                startGalleryAutoplay();
+            } else {
+                stopGalleryAutoplay();
+            }
+        };
+
+        // Product Details Functions
+        function openProductDetails(productId) {
+            const modal = document.getElementById('productDetailsModal');
+            const details = productDetailsData[productId] || productDetailsData['lt-ct-pt'];
+
+            // Create product details content
+            const detailsContent = `
+                <div class="product-details-gallery">
+                    <div class="product-details-main-image">
+                        <img src="${details.mainImage}" alt="${details.title}">
+                        <button class="view-gallery-btn" onclick="openProductGallery('${productId}')">
+                            <i class="fas fa-images"></i> View Gallery (${details.galleryImages.length} images)
+                        </button>
+                    </div>
+                    <div class="product-details-thumbnails">
+                        ${details.galleryImages.map((img, index) => `
+                            <div class="details-thumbnail ${index === 0 ? 'active' : ''}" onclick="changeDetailsImage('${img}', this)">
+                                <img src="${img}" alt="Image ${index + 1}">
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="product-details-info">
+                    <h2>${details.title}</h2>
+                    <p>${details.description}</p>
+                    
+                    <div class="product-specs-grid">
+                        ${details.specifications.map(spec => `
+                            <div class="product-spec-item">
+                                <h4>${spec.name}</h4>
+                                <p>${spec.value}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    ${details.features ? `
+                        <div class="product-applications">
+                            <h3>Key Features</h3>
+                            <ul>
+                                ${details.features.map(feature => `<li>${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                    
+                    ${details.applications ? `
+                        <div class="product-applications">
+                            <h3>Applications</h3>
+                            <ul>
+                                ${details.applications.map(app => `<li>${app}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="product-details-actions">
+                        <a href="contact.html?product=${encodeURIComponent(details.title)}" class="btn btn-primary">
+                            <i class="fas fa-file-alt"></i> Request Quote
+                        </a>
+                        <button class="btn btn-outline" onclick="openProductGallery('${productId}')">
+                            <i class="fas fa-images"></i> View Gallery
+                        </button>
+                        <button class="btn btn-outline" onclick="downloadProductBrochure('${productId}')">
+                            <i class="fas fa-download"></i> Download Brochure
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('productDetailsContent').innerHTML = detailsContent;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductDetails() {
+            const modal = document.getElementById('productDetailsModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeDetailsImage(imageSrc, thumbnailElement) {
+            // Update main image
+            const mainImage = document.querySelector('.product-details-main-image img');
+            mainImage.src = imageSrc;
+            mainImage.alt = thumbnailElement.querySelector('img').alt;
+
+            // Update active thumbnail
+            const thumbnails = document.querySelectorAll('.details-thumbnail');
+            thumbnails.forEach(thumb => thumb.classList.remove('active'));
+            thumbnailElement.classList.add('active');
+        }
+
+        function downloadProductBrochure(productId) {
+            const product = productDetailsData[productId] || productDetailsData['lt-ct-pt'];
+
+            // Create brochure content
+            const brochureContent = `
+                PRODUCT BROCHURE
+                =================
+                
+                Product: ${product.title}
+                
+                Description:
+                ${product.description}
+                
+                Specifications:
+                ${product.specifications.map(spec => `${spec.name}: ${spec.value}`).join('\n')}
+                
+                ${product.features ? `
+                Key Features:
+                ${product.features.join('\n')}
+                ` : ''}
+                
+                ${product.applications ? `
+                Applications:
+                ${product.applications.join('\n')}
+                ` : ''}
+                
+                For more information or to request a quote, contact:
+                Asmita Electricals
+                Gat No. 85, Behind National Weight Bridge
+                Jyotibanagar, Talawade, Pune 411062
+                Phone: 9422584613, 9764713543
+                Email: asmitaelectricals2005@gmail.com
+                Website: www.asmitaelectricals.com
+            `;
+
+            // Create download
+            const blob = new Blob([brochureContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${product.title.replace(/\s+/g, '_')}_Brochure.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            alert('Brochure download started!');
+        }
+
+        // Initialize product filtering
+        document.addEventListener('DOMContentLoaded', function () {
+            // Category filtering
+            const catBtns = document.querySelectorAll('.cat-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            catBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    // Update active button
+                    catBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const category = this.dataset.category;
+
+                    // Filter products
+                    productCards.forEach(card => {
+                        if (category === 'all-products' || card.dataset.category === category) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+
+            // Keyboard controls for gallery
+            document.addEventListener('keydown', function (e) {
+                const gallery = document.getElementById('productGalleryModal');
+                const details = document.getElementById('productDetailsModal');
+
+                if (gallery.classList.contains('active')) {
+                    switch (e.key) {
+                        case 'ArrowLeft':
+                            prevProductGalleryImage();
+                            break;
+                        case 'ArrowRight':
+                            nextProductGalleryImage();
+                            break;
+                        case 'Escape':
+                            closeProductGallery();
+                            break;
+                        case ' ':
+                            galleryAutoplay = !galleryAutoplay;
+                            if (galleryAutoplay) {
+                                startGalleryAutoplay();
+                            } else {
+                                stopGalleryAutoplay();
+                            }
+                            break;
+                    }
+                } else if (details.classList.contains('active') && e.key === 'Escape') {
+                    closeProductDetails();
+                }
+            });
+
+            // Close modals when clicking outside
+            document.getElementById('productGalleryModal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeProductGallery();
+                }
+            });
+
+            document.getElementById('productDetailsModal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeProductDetails();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
